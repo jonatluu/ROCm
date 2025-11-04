@@ -96,7 +96,7 @@ build_rocrsamples() {
         $(rocm_common_cmake_params) \
         -DROCRTST_BLD_TYPE=$ROCRTST_SAMPLES_BUILD_TYPE \
         -DROCM_DIR=$PACKAGE_ROOT \
-        -DLLVM_DIR="$ROCM_INSTALL_PATH/llvm/bin" \
+        -DLLVM_DIR="$ROCM_INSTALL_PATH/lib/llvm/bin" \
         -DOPENCL_DIR=$ROCM_INSTALL_PATH \
         -DEMULATOR_BUILD=$EMULATOR_BUILD \
         $ROCRTST_SAMPLES_ROOT
