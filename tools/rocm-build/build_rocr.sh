@@ -85,7 +85,7 @@ build_rocrtst() {
         cmake -DTARGET_DEVICES="$gpu_list" \
         -DROCRTST_BLD_TYPE="$rocrtst_build_type" \
         -DBUILD_SHARED_LIBS="$shared_libs" \
-        -DCMAKE_PREFIX_PATH="$ROCM_INSTALL_PATH;$ROCM_INSTALL_PATH/llvm" \
+        -DCMAKE_PREFIX_PATH="$ROCM_INSTALL_PATH;$ROCM_INSTALL_PATH/lib/llvm" \
         -DCMAKE_VERBOSE_MAKEFILE=1 \
         $(rocm_common_cmake_params) \
         -DCMAKE_INSTALL_PREFIX="$ROCM_INSTALL_PATH" \
@@ -93,7 +93,7 @@ build_rocrtst() {
         -DCPACK_GENERATOR="${CPACKGEN:-"DEB;RPM"}" \
         -DROCM_PATCH_VERSION="$ROCM_LIBPATCH_VERSION" \
         -DROCM_DIR="$ROCM_INSTALL_PATH" \
-        -DLLVM_DIR="$ROCM_INSTALL_PATH/llvm/bin" \
+        -DLLVM_DIR="$ROCM_INSTALL_PATH/lib/llvm/bin" \
         -DOPENCL_DIR="$ROCM_INSTALL_PATH" \
         -DEMULATOR_BUILD="$emulator_build" \
         "$rocrtst_src_root"
@@ -101,14 +101,14 @@ build_rocrtst() {
         cmake -DROCRTST_BLD_TYPE="$rocrtst_build_type" \
         -DCMAKE_VERBOSE_MAKEFILE=1 \
         -DBUILD_SHARED_LIBS="$shared_libs" \
-        -DCMAKE_PREFIX_PATH="$ROCM_INSTALL_PATH;$ROCM_INSTALL_PATH/llvm" \
+        -DCMAKE_PREFIX_PATH="$ROCM_INSTALL_PATH;$ROCM_INSTALL_PATH/lib/llvm" \
         -DCMAKE_INSTALL_PREFIX="$ROCM_INSTALL_PATH" \
         -DCPACK_PACKAGING_INSTALL_PREFIX="$ROCM_INSTALL_PATH" \
         -DCPACK_GENERATOR="${CPACKGEN:-"DEB;RPM"}" \
         $(rocm_common_cmake_params) \
         -DROCM_PATCH_VERSION="$ROCM_LIBPATCH_VERSION" \
         -DROCM_DIR="$ROCM_INSTALL_PATH" \
-        -DLLVM_DIR="$ROCM_INSTALL_PATH/llvm/bin" \
+        -DLLVM_DIR="$ROCM_INSTALL_PATH/lib/llvm/bin" \
         -DOPENCL_DIR="$ROCM_INSTALL_PATH" \
         -DEMULATOR_BUILD="$emulator_build" \
         "$rocrtst_src_root"
