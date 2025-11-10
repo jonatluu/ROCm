@@ -94,7 +94,7 @@ build_clang-ocl() {
         cmake \
             $(rocm_cmake_params) \
             -DDISABLE_CHECKS="ON" \
-            -DCLANG_BIN="$ROCM_INSTALL_PATH/llvm/bin" \
+            -DCLANG_BIN="$ROCM_INSTALL_PATH/lib/llvm/bin" \
             -DBITCODE_DIR="$BC_DIR" \
 	    $(rocm_common_cmake_params) \
             -DCPACK_SET_DESTDIR="OFF" \

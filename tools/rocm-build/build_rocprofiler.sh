@@ -142,10 +142,10 @@ build_rocprofiler() {
             -DPython3_EXECUTABLE=$(which python3) \
             -DPROF_API_HEADER_PATH="$WORK_ROOT/roctracer/inc/ext" \
             -DHIP_HIPCC_FLAGS=$HIP_HIPCC_FLAGS";--offload-arch=$GPU_LIST" \
-            -DCPACK_OBJCOPY_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-objcopy" \
-            -DCPACK_READELF_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-readelf" \
-            -DCPACK_STRIP_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-strip" \
-            -DCPACK_OBJDUMP_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-objdump" \
+            -DCPACK_OBJCOPY_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-objcopy" \
+            -DCPACK_READELF_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-readelf" \
+            -DCPACK_STRIP_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-strip" \
+            -DCPACK_OBJDUMP_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-objdump" \
             "$ROCPROFILER_ROOT"
 
         popd

@@ -237,7 +237,7 @@ set_asan_env_vars() {
     # Flag to set cmake build params for ASAN builds
     ASAN_CMAKE_PARAMS="true"
     # Pass the LLVM bin path as the first parameter
-    local LLVM_BIN_DIR=${1:-"${ROCM_INSTALL_PATH}/llvm/bin"}
+    local LLVM_BIN_DIR=${1:-"${ROCM_INSTALL_PATH}/lib/llvm/bin"}
     export CC="$LLVM_BIN_DIR/clang"
     export CXX="$LLVM_BIN_DIR/clang++"
     export FC="$LLVM_BIN_DIR/flang"
@@ -321,7 +321,7 @@ rocm_common_cmake_params(){
         local CMAKE_PATH=$(getCmakePath)
         asan_common_cmake_params=(
             "-DCMAKE_INSTALL_LIBDIR=$ASAN_LIBDIR"
-            "-DCMAKE_PREFIX_PATH=$CMAKE_PATH;${ROCM_INSTALL_PATH}/$ASAN_LIBDIR;$ROCM_INSTALL_PATH/llvm;$ROCM_INSTALL_PATH"
+            "-DCMAKE_PREFIX_PATH=$CMAKE_PATH;${ROCM_INSTALL_PATH}/$ASAN_LIBDIR;$ROCM_INSTALL_PATH/lib/llvm;$ROCM_INSTALL_PATH"
             "-DENABLE_ASAN_PACKAGING=$ASAN_CMAKE_PARAMS"
             "-DCMAKE_SHARED_LINKER_FLAGS_INIT=-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$ROCM_ASAN_LIB_RPATH"
         )

@@ -407,7 +407,7 @@ build_lightning() {
               -DCMAKE_SKIP_INSTALL_RPATH=TRUE\
               -DCMAKE_EXE_LINKER_FLAGS=-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$ROCM_LLVM_EXE_RPATH \
               -DCMAKE_SHARED_LINKER_FLAGS=-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$ROCM_LLVM_LIB_RPATH \
-              -DROCM_LLVM_BACKWARD_COMPAT_LINK="$ROCM_INSTALL_PATH/llvm" \
+              -DROCM_LLVM_BACKWARD_COMPAT_LINK="$ROCM_INSTALL_PATH/lib/llvm" \
               -DROCM_LLVM_BACKWARD_COMPAT_LINK_TARGET="./lib/llvm" \
               -DCLANG_LINK_FLANG_LEGACY=ON \
               -DFLANG_RUNTIME_F128_MATH_LIB=libquadmath \
@@ -504,7 +504,6 @@ package_lightning_dynamic(){
     local licenseDir="$ROCM_INSTALL_PATH/share/doc/$packageName"
     local licenseDirCore="$ROCM_INSTALL_PATH/share/doc/$packageNameCore"
     local packageDir="$BUILD_PATH/package"
-    local backwardsCompatibleSymlink="$ROCM_INSTALL_PATH/llvm"
 
     # Debian specific
     local packageDeb="$packageDir/deb"
@@ -819,7 +818,6 @@ package_lightning_static() {
     local distMan="$INSTALL_PATH/share/man"
     local licenseDir="$ROCM_INSTALL_PATH/share/doc/$packageName"
     local packageDir="$BUILD_PATH/package"
-    local backwardsCompatibleSymlink="$ROCM_INSTALL_PATH/llvm"
 
     # Debian specific
     local packageDeb="$packageDir/deb"

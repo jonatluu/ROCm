@@ -143,10 +143,10 @@ build() {
             -DHIP_VDI="$HIP_VDI" \
             -DROCM_RPATH="$ROCM_RPATH" \
             -DGPU_TARGETS="$GPU_LIST" \
-            -DCPACK_OBJCOPY_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-objcopy" \
-            -DCPACK_READELF_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-readelf" \
-            -DCPACK_STRIP_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-strip" \
-            -DCPACK_OBJDUMP_EXECUTABLE="${ROCM_INSTALL_PATH}/llvm/bin/llvm-objdump" \
+            -DCPACK_OBJCOPY_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-objcopy" \
+            -DCPACK_READELF_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-readelf" \
+            -DCPACK_STRIP_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-strip" \
+            -DCPACK_OBJDUMP_EXECUTABLE="${ROCM_INSTALL_PATH}/lib/llvm/bin/llvm-objdump" \
             "$ROCTRACER_ROOT"
 
         popd
